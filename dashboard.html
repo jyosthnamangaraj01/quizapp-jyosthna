@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2 id="welcome"></h2>
+  <button onclick="startQuiz()">Start Quiz</button>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script src="js/storage.js"></script>
+<script>
+if(!localStorage.getItem("isLoggedIn")){
+  window.location = "index.html";
+}
+
+document.getElementById("welcome").innerText =
+  "Welcome " + localStorage.getItem("currentUser");
+
+function startQuiz(){
+  window.location = "quiz.html";
+}
+
+function logout(){
+  localStorage.clear();
+  window.location = "index.html";
+}
+</script>
+
+</body>
+</html>
